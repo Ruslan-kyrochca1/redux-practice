@@ -1,17 +1,19 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Col, Row } from 'react-bootstrap';
 import { ContactCard } from 'src/components/ContactCard';
 import { FilterForm, FilterFormValues } from 'src/components/FilterForm';
-import { useAppSelector } from 'src/redux/hooks';
+import { useGetContactsQuery } from 'src/ducks/contact';
+import { useGetGroupContactsQuery } from 'src/ducks/groupContact';
 
 export const ContactListPage = () => {
-  const contacts = useAppSelector((state) => state.contact.contacts);
-  const groupContactsState = useAppSelector((state) => state.groupContact.groupContact);
+  const { data: contacts = [] } = useGetContactsQuery();
+  const { data: groupContactsState = [] } = useGetGroupContactsQuery();
   const [filteredContacts, setFilteredContacts] = useState(contacts);
+  useEffect(() => {
+    setFilteredContacts(contacts);
+  }, [contacts]);
 
-  // const [contacts, setContacts] = useState<ContactDto[]>(contactsState[0]);
   const onSubmit = (fv: Partial<FilterFormValues>) => {
-    // let findContacts: ContactDto[] = contactsState[0];
     let findContacts = contacts;
 
     if (fv.name) {

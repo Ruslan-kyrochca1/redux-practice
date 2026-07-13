@@ -3,12 +3,13 @@ import { useParams } from 'react-router-dom';
 import { GroupContactsCard } from 'src/components/GroupContactsCard';
 import { Empty } from 'src/components/Empty';
 import { ContactCard } from 'src/components/ContactCard';
-import { useAppSelector } from 'src/redux/hooks';
+import { useGetContactsQuery } from 'src/ducks/contact';
+import { useGetGroupContactsQuery } from 'src/ducks/groupContact';
 
 export const GroupPage = () => {
   const { groupId } = useParams<{ groupId: string }>();
-  const contacts = useAppSelector((state) => state.contact.contacts);
-  const groupContactsState = useAppSelector((state) => state.groupContact.groupContact);
+  const { data: contacts = [] } = useGetContactsQuery();
+  const { data: groupContactsState = [] } = useGetGroupContactsQuery();
   const findGroup = groupContactsState.find(({ id }) => id === groupId);
   const filteredContact = contacts.filter(({ id }) => findGroup?.contactIds.includes(id)) ?? [];
 

@@ -1,9 +1,10 @@
 import { Col, Row } from 'react-bootstrap';
 import { ContactCard } from 'src/components/ContactCard';
-import { useAppSelector } from 'src/redux/hooks';
+import { useGetContactsQuery } from 'src/ducks/contact';
+import { useAppSelector } from 'src/ducks/hooks';
 
 export const FavoritListPage = () => {
-  const contact = useAppSelector((state) => state.contact.contacts);
+  const { data: contact = [] } = useGetContactsQuery();
   const favoriteContacts = useAppSelector((state) => state.favoriteContact.favoriteContacts);
   const filterContact = contact.filter(({ id }) => favoriteContacts.includes(id));
   return (

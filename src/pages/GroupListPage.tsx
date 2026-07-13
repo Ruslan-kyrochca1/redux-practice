@@ -1,9 +1,9 @@
 import { Col, Row } from 'react-bootstrap';
 import { GroupContactsCard } from 'src/components/GroupContactsCard';
-import { useAppSelector } from 'src/redux/hooks';
+import { useGetGroupContactsQuery } from 'src/ducks/groupContact';
 
 export const GroupListPage = () => {
-  const groupContactsState = useAppSelector((state) => state.groupContact.groupContact);
+  const { data: groupContactsState = [] } = useGetGroupContactsQuery();
   return (
     <Row xxl={4}>
       {groupContactsState.map((groupContacts) => (
