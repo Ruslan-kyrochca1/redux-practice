@@ -1,24 +1,19 @@
-import React, {memo, useEffect, useState} from 'react';
-import {CommonPageProps} from './types';
-import {Col, Row} from 'react-bootstrap';
-import {ContactCard} from 'src/components/ContactCard';
-import {ContactDto} from 'src/types/dto/ContactDto';
+import { Col, Row } from 'react-bootstrap';
+import { ContactCard } from 'src/components/ContactCard';
+import { useGetContactsQuery } from 'src/ducks/contact';
+import { useAppSelector } from 'src/ducks/hooks';
 
-export const FavoritListPage = memo<CommonPageProps>(({
-  favoriteContactsState,
-  contactsState
-}) => {
-  const [contacts, setContacts] = useState<ContactDto[]>([])
-  useEffect(() => {
-    setContacts(() => contactsState[0].filter(({id}) => favoriteContactsState[0].includes(id)));
-  }, [contactsState, favoriteContactsState])
+export const FavoritListPage = () => {
+  const { data: contact = [] } = useGetContactsQuery();
+  const favoriteContacts = useAppSelector((state) => state.favoriteContact.favoriteContacts);
+  const filterContact = contact.filter(({ id }) => favoriteContacts.includes(id));
   return (
     <Row xxl={4} className="g-4">
-      {contacts.map((contact) => (
+      {filterContact.map((contact) => (
         <Col key={contact.id}>
           <ContactCard contact={contact} withLink />
         </Col>
       ))}
     </Row>
   );
-})
+};
