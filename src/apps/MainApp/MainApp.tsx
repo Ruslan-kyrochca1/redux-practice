@@ -1,10 +1,17 @@
+import { useEffect } from 'react';
 import './MainApp.scss';
 import { ThemeProvider } from 'react-bootstrap';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from 'src/components/Layout';
 import { ContactListPage, GroupPage, ContactPage, FavoritListPage, GroupListPage } from 'src/pages';
+import { contactStore } from 'src/store/contactStore';
+import { groupContactStore } from 'src/store/groupContactStore';
 
 export const MainApp = () => {
+  useEffect(() => {
+    contactStore.load();
+    groupContactStore.load();
+  }, []);
   return (
     <ThemeProvider breakpoints={['xxxl', 'xxl', 'xl', 'lg', 'md', 'sm', 'xs', 'xxs']} minBreakpoint="xxs">
       <BrowserRouter>

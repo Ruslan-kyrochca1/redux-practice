@@ -1,11 +1,12 @@
+import { observer } from 'mobx-react-lite';
 import { Col, Row } from 'react-bootstrap';
 import { ContactCard } from 'src/components/ContactCard';
-import { useGetContactsQuery } from 'src/ducks/contact';
-import { useAppSelector } from 'src/ducks/hooks';
+import { contactStore } from 'src/store/contactStore';
+import { favoriteContactStore } from 'src/store/favoriteContactStore';
 
-export const FavoritListPage = () => {
-  const { data: contact = [] } = useGetContactsQuery();
-  const favoriteContacts = useAppSelector((state) => state.favoriteContact.favoriteContacts);
+export const FavoritListPage = observer(() => {
+  const contact = contactStore.contacts;
+  const favoriteContacts = favoriteContactStore.favoriteContact;
   const filterContact = contact.filter(({ id }) => favoriteContacts.includes(id));
   return (
     <Row xxl={4} className="g-4">
@@ -16,4 +17,4 @@ export const FavoritListPage = () => {
       ))}
     </Row>
   );
-};
+});

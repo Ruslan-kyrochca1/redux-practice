@@ -1,9 +1,10 @@
+import { observer } from 'mobx-react-lite';
 import { Col, Row } from 'react-bootstrap';
 import { GroupContactsCard } from 'src/components/GroupContactsCard';
-import { useGetGroupContactsQuery } from 'src/ducks/groupContact';
+import { groupContactStore } from 'src/store/groupContactStore';
 
-export const GroupListPage = () => {
-  const { data: groupContactsState = [] } = useGetGroupContactsQuery();
+export const GroupListPage = observer(() => {
+  const groupContactsState = groupContactStore.groupContacts;
   return (
     <Row xxl={4}>
       {groupContactsState.map((groupContacts) => (
@@ -13,4 +14,4 @@ export const GroupListPage = () => {
       ))}
     </Row>
   );
-};
+});

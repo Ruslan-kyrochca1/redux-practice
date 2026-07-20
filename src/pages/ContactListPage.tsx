@@ -1,13 +1,14 @@
+import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
 import { Col, Row } from 'react-bootstrap';
 import { ContactCard } from 'src/components/ContactCard';
 import { FilterForm, FilterFormValues } from 'src/components/FilterForm';
-import { useGetContactsQuery } from 'src/ducks/contact';
-import { useGetGroupContactsQuery } from 'src/ducks/groupContact';
+import { contactStore } from 'src/store/contactStore';
+import { groupContactStore } from 'src/store/groupContactStore';
 
-export const ContactListPage = () => {
-  const { data: contacts = [] } = useGetContactsQuery();
-  const { data: groupContactsState = [] } = useGetGroupContactsQuery();
+export const ContactListPage = observer(() => {
+  const contacts = contactStore.contacts;
+  const groupContactsState = groupContactStore.groupContacts;
   const [filteredContacts, setFilteredContacts] = useState(contacts);
   useEffect(() => {
     setFilteredContacts(contacts);
@@ -48,4 +49,4 @@ export const ContactListPage = () => {
       </Col>
     </Row>
   );
-};
+});

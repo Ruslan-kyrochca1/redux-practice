@@ -3,13 +3,14 @@ import { useParams } from 'react-router-dom';
 import { GroupContactsCard } from 'src/components/GroupContactsCard';
 import { Empty } from 'src/components/Empty';
 import { ContactCard } from 'src/components/ContactCard';
-import { useGetContactsQuery } from 'src/ducks/contact';
-import { useGetGroupContactsQuery } from 'src/ducks/groupContact';
+import { contactStore } from 'src/store/contactStore';
+import { groupContactStore } from 'src/store/groupContactStore';
+import { observer } from 'mobx-react-lite';
 
-export const GroupPage = () => {
+export const GroupPage = observer(() => {
   const { groupId } = useParams<{ groupId: string }>();
-  const { data: contacts = [] } = useGetContactsQuery();
-  const { data: groupContactsState = [] } = useGetGroupContactsQuery();
+  const contacts = contactStore.contacts;
+  const groupContactsState = groupContactStore.groupContacts;
   const findGroup = groupContactsState.find(({ id }) => id === groupId);
   const filteredContact = contacts.filter(({ id }) => findGroup?.contactIds.includes(id)) ?? [];
 
@@ -39,4 +40,4 @@ export const GroupPage = () => {
       )}
     </Row>
   );
-};
+});
